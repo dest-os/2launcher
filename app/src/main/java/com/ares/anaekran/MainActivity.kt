@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
     private fun hasLocation() = checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) ==
         PackageManager.PERMISSION_GRANTED
 
-    private fun setPlace(l: Location) {
+    private fun updatePlace(l: Location) {
         val old = place
         if (old == null || old.distanceTo(l) > 3000) place = l
     }
@@ -86,9 +86,9 @@ class MainActivity : ComponentActivity() {
         val lm = getSystemService(LocationManager::class.java)
         lm.getProviders(true)
             .mapNotNull { try { lm.getLastKnownLocation(it) } catch (e: Exception) { null } }
-            .maxByOrNull { it.time }?.let { setPlace(it) }
+            .maxByOrNull { it.time }?.let { updatePlace(it) }
         val listener = object : LocationListener {
-            override fun onLocationChanged(location: Location) = setPlace(location)
+            override fun onLocationChanged(location: Location) = updatePlace(location)
             override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
             override fun onProviderEnabled(provider: String) {}
             override fun onProviderDisabled(provider: String) {}
